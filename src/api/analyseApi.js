@@ -56,6 +56,7 @@ const analyseApi = {
    */
   getAnalyseById: async (analyseId) => {
     const response = await axiosInstance.get(`/analyses/${analyseId}`);
+    console.log("Données reçues pour le Dashboard:", response.data); // <--- Ligne ajoutée pour le débogage
     return response.data;
   },
 

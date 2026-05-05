@@ -13,6 +13,22 @@ export const useCVStore = create((set) => ({
 export const useAnalyseStore = create((set) => ({
   currentAnalyse: null,
   recommandations: [],
-  setAnalyse: (a) => set({ currentAnalyse: a }),
+  analyseHistory: [],
+  setAnalyse: (a) => set((s) => ({
+    currentAnalyse: a,
+    analyseHistory: a
+      ? [a, ...s.analyseHistory.filter((x) => x.id !== a.id)]
+      : s.analyseHistory,
+  })),
   setRecommandations: (r) => set({ recommandations: r }),
+}));
+
+// ✅ Nouveau store pour les offres privées — alimente le badge sidebar
+export const useOffreStore = create((set) => ({
+  privateOffresCount: 0,
+  setPrivateOffresCount: (countOrUpdater) => set((s) => ({
+    privateOffresCount: typeof countOrUpdater === 'function'
+      ? countOrUpdater(s.privateOffresCount)
+      : countOrUpdater,
+  })),
 }));

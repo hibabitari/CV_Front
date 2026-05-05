@@ -13,16 +13,14 @@ const RoleSelection = () => {
       </div>
 
       {/* Contenu principal */}
-      <div className="relative z-10 w-full max-w-4xl">
+      <div className="relative z-10 w-full max-w-4xl flex flex-col">
         {/* Logo et Titre */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 mb-4">
             <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-xl flex items-center justify-center shadow-lg shadow-teal-500/25">
               <span className="text-white font-bold text-xl">CV</span>
             </div>
             <span className="text-3xl font-bold text-white">
-              <span className="text-teal-400">CV</span>
-              <span className="text-slate-500 mx-1">·</span>
               <span className="text-cyan-400">ANALYSER</span>
             </span>
           </div>
@@ -30,38 +28,6 @@ const RoleSelection = () => {
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
             Optimisez votre CV grâce à l'intelligence artificielle
           </p>
-        </div>
-
-        {/* Inscription directe */}
-        <div className="max-w-3xl mx-auto mb-10">
-          <div className="relative bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-8 text-center md:text-left">
-            <div className="absolute inset-0 bg-gradient-to-br from-teal-600/5 to-amber-600/5 rounded-2xl pointer-events-none" />
-            <div className="relative z-10">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-                <div className="flex-1">
-                  <h2 className="text-xl font-bold text-white mb-3 flex items-center justify-center md:justify-start gap-2">
-                    <UserPlus className="h-6 w-6 text-teal-400 shrink-0" />
-                    S'inscrire
-                  </h2>
-                  <div className="space-y-3 text-slate-400 leading-relaxed text-sm md:text-base">
-                    <p>
-                      <span className="font-medium text-teal-400/90">Étudiant :</span>{' '}
-                      créez un compte pour accéder à votre espace personnel, analyser et optimiser votre CV avec l'IA.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0 justify-center md:justify-start">
-                  <Link
-                    to="/register"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-teal-500/40 bg-teal-500/10 px-5 py-2.5 text-sm font-semibold text-teal-400 transition-colors hover:border-teal-400/60 hover:bg-teal-500/20 hover:text-teal-300"
-                  >
-                    <GraduationCap className="h-4 w-4" />
-                    Inscription étudiant
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Cards de sélection */}
@@ -95,7 +61,7 @@ const RoleSelection = () => {
 
           {/* Card Admin */}
           <button
-           onClick={() => navigate('/admin/login')}
+            onClick={() => navigate('/admin/login')}
             className="group relative bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-8 text-left transition-all duration-300 hover:scale-105 hover:border-amber-500/50 hover:shadow-2xl hover:shadow-amber-500/10 focus:outline-none focus:ring-2 focus:ring-amber-500"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-amber-600/5 to-orange-600/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -122,7 +88,7 @@ const RoleSelection = () => {
         </div>
 
         {/* Footer */}
-        <div className="mt-12 text-center text-slate-500 text-sm">
+        <div className="mt-auto text-center text-slate-500 text-sm pt-8">
           <p className="mt-4">© 2026 CV-Analyser. Tous droits réservés.</p>
           <p className="mt-1">Propulsé par l'intelligence artificielle</p>
         </div>

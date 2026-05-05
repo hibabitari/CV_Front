@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { FileText, LogOut, BarChart2, Briefcase, Shield } from 'lucide-react';
+import { FileText, LogOut, Briefcase, Shield } from 'lucide-react';
 
 const Navbar = () => {
   const { user, logout, isAdmin } = useAuth();
@@ -13,9 +13,18 @@ const Navbar = () => {
 
   return (
     <nav className="bg-slate-900 border-b border-teal-500/30 px-6 py-4 flex items-center justify-between">
-      <Link to={isAdmin ? "/admin/page" : "/dashboard"} className="text-teal-400 font-bold text-xl tracking-widest">
-        CV·ANALYSER
+      {/* Logo modifié avec icône + texte */}
+      <Link to={isAdmin ? "/admin/page" : "/dashboard"} className="flex items-center gap-2.5 group">
+        <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
+          style={{ background: 'linear-gradient(135deg, #0d9488 0%, #0891b2 100%)', boxShadow: '0 4px 14px rgba(13,148,136,0.35)' }}>
+          <span className="text-white font-bold text-sm">CV</span>
+        </div>
+        <span className="font-extrabold text-sm tracking-[0.2em]"
+          style={{ background: 'linear-gradient(90deg, #2dd4bf, #38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          ANALYSER
+        </span>
       </Link>
+
       {user && (
         <div className="flex items-center gap-6">
           {!isAdmin && (
@@ -26,9 +35,7 @@ const Navbar = () => {
           <Link to={isAdmin ? "/admin/offres" : "/offres"} className="flex items-center gap-2 text-slate-300 hover:text-teal-400 transition-colors">
             <Briefcase size={16} /> Offres
           </Link>
-          <Link to="/analyse" className="flex items-center gap-2 text-slate-300 hover:text-teal-400 transition-colors">
-            <BarChart2 size={16} /> Analyse IA
-          </Link>
+          {/* Analyse IA supprimé */}
           {isAdmin && (
             <Link to="/admin/page" className="flex items-center gap-2 text-amber-400 hover:text-amber-300">
               <Shield size={16} /> Admin

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { FileText, TrendingUp, Award, Upload, ArrowRight, Sparkles, Clock } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useCV } from '../hooks/useCV';
-import { useCVStore } from '../store/useStore';
+import { useCVStore, useAnalyseStore } from '../store/useStore';
 import CVScore from '../components/cv/CVScore';
 
 const StatCard = ({ value, label, color, icon: Icon, glowColor }) => (
@@ -30,14 +30,16 @@ const DashboardPage = () => {
   const { userName } = useAuth();
   const { fetchCVs } = useCV();
   const cvList = useCVStore((s) => s.cvList);
+  const { analyseHistory } = useAnalyseStore();
 
   useEffect(() => { fetchCVs(); }, [fetchCVs]);
 
-  const bestScore = cvList.length
-    ? Math.max(...cvList.map((c) => c.scoreGeneral || 0))
+  // ── Stats corrigées — basées sur l'historique des analyses ──────────────
+  const bestScore = analyseHistory.length
+    ? Math.max(...analyseHistory.map((a) => Math.round(a.score || 0)))
     : 0;
 
-  const analysedCount = cvList.filter((c) => c.contenuAnalyse).length;
+  const analysedCount = analyseHistory.length;
 
   const greeting = () => {
     const h = new Date().getHours();
@@ -164,27 +166,34 @@ const DashboardPage = () => {
             </Link>
           </div>
           <div className="space-y-2">
-            {cvList.slice(0, 5).map((cv) => (
-              <div
-                key={cv.id}
-                className="flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-150 group cursor-default"
-                style={{
-                  background: 'rgba(255,255,255,0.025)',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(45,212,191,0.18)'}
-                onMouseLeave={(e) => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-                    style={{ background: 'rgba(45,212,191,0.08)' }}>
-                    <FileText size={13} style={{ color: '#2dd4bf' }} />
+            {cvList.slice(0, 5).map((cv) => {
+              // Trouver le meilleur score pour ce CV dans l'historique
+              const cvAnalyses = analyseHistory.filter((a) => a.cvId === cv.id);
+              const cvBestScore = cvAnalyses.length
+                ? Math.max(...cvAnalyses.map((a) => Math.round(a.score || 0)))
+                : 0;
+              return (
+                <div
+                  key={cv.id}
+                  className="flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-150 group cursor-default"
+                  style={{
+                    background: 'rgba(255,255,255,0.025)',
+                    border: '1px solid rgba(255,255,255,0.06)',
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(45,212,191,0.18)'}
+                  onMouseLeave={(e) => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center"
+                      style={{ background: 'rgba(45,212,191,0.08)' }}>
+                      <FileText size={13} style={{ color: '#2dd4bf' }} />
+                    </div>
+                    <span className="text-sm text-slate-300 group-hover:text-white transition-colors">{cv.nomFichier}</span>
                   </div>
-                  <span className="text-sm text-slate-300 group-hover:text-white transition-colors">{cv.nomFichier}</span>
+                  <CVScore score={cvBestScore} size={40} showLabel={false} />
                 </div>
-                <CVScore score={cv.scoreGeneral || 0} size={40} showLabel={false} />
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
