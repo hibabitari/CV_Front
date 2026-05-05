@@ -57,14 +57,14 @@ const AdminSidebar = () => {
     >
       {/* Logo */}
       <div className="px-5 pt-6 pb-5">
-        <Link to="/admin/page" className="flex items-center gap-2.5 group">
+        <Link to="/dashboard" className="flex items-center gap-2.5 group">
           <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
             style={{ background: 'linear-gradient(135deg, #0d9488 0%, #0891b2 100%)', boxShadow: '0 4px 14px rgba(13,148,136,0.35)' }}>
-            <BarChart2 size={15} className="text-white" />
+            <span className="text-white font-bold text-sm">CV</span>
           </div>
-          <span className="font-extrabold text-sm tracking-[0.2em]"
+          <span className="font-extrabold text-sm tracking-[0.15em]"
             style={{ background: 'linear-gradient(90deg, #2dd4bf, #38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-            CV·ANALYSER
+             ANALYSER
           </span>
         </Link>
       </div>
