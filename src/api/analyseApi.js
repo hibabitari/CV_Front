@@ -73,6 +73,16 @@ const analyseApi = {
     const response = await axiosInstance.get(`/analyses/${analyseId}/recommandations`);
     return response.data;
   },
+
+
+  lancerAnalysePrivee: async (cvId, offrePriveeId) => {
+  const response = await axiosInstance.post('/analyses/privee', {
+    cvId,
+    offrePriveeId,
+  });
+  return response.data;
+},
+
 };
 
 export default analyseApi;
